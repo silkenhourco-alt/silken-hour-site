@@ -102,7 +102,7 @@ Most of what you’ll change lives here, with instructions inside the file:
 |---|---|
 | **Hide the launch date** after launch | `launchDate: { show: false, … }` |
 | **Change the launch-date text** | `text: "January 1, 2027"` |
-| **Use your logo file** instead of the typeset wordmark | On GitHub, open the `public/assets/brand` folder → **Add file** → **Upload files**, then set `logo: { src: "/assets/brand/your-logo.svg" }`. Use an espresso-coloured version on a transparent background; SVG is best. It replaces the wordmark on both pages and in the footer. |
+| **Replace the wordmark** with an original logo file | The site uses your wordmark traced from the launch graphic (`public/assets/brand/silken-hour-wordmark.svg`, plus an ivory copy for the dark footer). For an even sharper result, get the original logo file from whoever designed it. On GitHub, open the `public/assets/brand` folder → **Add file** → **Upload files**, then point `logo.src` (espresso version, for the ivory pages) and `logo.srcOnDark` (ivory version, for the footer) at your files. SVG is best; otherwise a transparent PNG at least 1600px wide. |
 | **Change the veil** | Upload your image to `public/assets/images/` and set `veil: { src: "/assets/images/your-veil.png", fit: "cover" }`. Use `fit: "stretch"` for artwork that should reshape to the screen (like the included SVG) and `fit: "cover"` for photos. Transparent PNG or WebP works best. |
 | **Add social links** | Fill in the `url` for Instagram or TikTok, or add a line like `{ label: "Pinterest", url: "https://…" }`. Links with no url stay hidden. |
 | **Show the portfolio** | Upload photos into the `public/assets/portfolio` folder the same way, list them in `portfolio.items` (the file shows an example), and set `show: true`. |
@@ -111,7 +111,6 @@ Keep the quotes and commas exactly as they are. If the homepage suddenly loses i
 
 ### Wordmark text and page copy
 
-- The typeset wordmark is real text in `public/index.html`. Search for `class="wordmark__text"`. The flourishes adjust to the text automatically.
 - All homepage copy is in `public/index.html`, and the inquiry page copy is in `public/inquire/index.html`. Comments in each file mark the sections.
 - **Pricing, testimonials, turnaround times and service area are deliberately not published.** A comment in `public/index.html` marks where to add them.
 
@@ -156,8 +155,9 @@ public/                    the website (Netlify publishes this folder)
   site-config.js           owner-editable settings
   assets/css/site.css      all styles; brand tokens at the top
   assets/js/boot.js        runs before paint: applies settings, enables motion
-  assets/js/site.js        settings, logo/veil swaps, socials, portfolio, wordmark fitting
+  assets/js/site.js        settings: launch date, logo/veil swaps, socials, portfolio
   assets/js/inquire.js     form: validation, loading state, errors, draft, submission
+  assets/brand/            wordmark (espresso + ivory SVG, traced from the launch graphic)
   assets/images/veil.svg   veil artwork (separate from the wordmark)
   assets/images/og-image.jpg  social sharing preview, cropped from the launch graphic
 netlify/functions/inquire.mjs  POST /api/inquire: spam checks, validation, Formspree delivery
@@ -169,7 +169,7 @@ tests/inquiry.test.mjs         22 automated tests for validation and the endpoin
 
 - **Preview locally** (Node 20 or newer, nothing to install): `npm run dev` → http://localhost:8888. Inquiries print in the terminal instead of being emailed. Use `FORMSPREE_ENDPOINT=https://formspree.io/f/… npm run dev` to send real test emails, or `MOCK_FORMSPREE=fail npm run dev` to see the “not sent” state.
 - **Test:** `npm test` or `npm run check`.
-- **Fonts:** loaded from Google Fonts. Cormorant Upright for the wordmark, Cormorant Garamond for headings, Jost for body text.
+- **Fonts:** loaded from Google Fonts. Cormorant Garamond for headings, Cormorant Upright for the Silken Spotlight title, Jost for body text. The wordmark is an image, so it doesn't depend on fonts.
 - **Motion:** the opening reveal is pure CSS. It plays once per page load, never blocks scrolling, and is skipped for visitors who have reduced motion turned on, who see the finished composition instead.
 - **Spam protection:** a hidden honeypot field (filled-in submissions are quietly dropped), a minimum fill time of 2.5 seconds, Netlify’s rate limit (6 requests per minute per visitor), payload size limits, strict server-side validation, plus Formspree’s own spam filter.
 - **Without JavaScript** the form still posts normally, and the server replies with a simple thank-you page or a list of problems.

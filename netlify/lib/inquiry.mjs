@@ -279,7 +279,7 @@ export function htmlPage(title, bodyHtml) {
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body class="page-inquire">
-<header class="site-header"><a class="wordmark-small" href="/">silken hour</a><a class="back-link" href="/">Back to home</a></header>
+<header class="site-header"><a class="wordmark-small" href="/"><img src="/assets/brand/silken-hour-wordmark.svg" alt="Silken Hour home" width="1261" height="436"></a><a class="back-link" href="/">Back to home</a></header>
 <main class="inquiry"><div class="inquiry__inner">${bodyHtml}</div></main>
 </body>
 </html>`;

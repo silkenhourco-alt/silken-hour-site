@@ -112,30 +112,13 @@ a:hover { text-decoration-thickness: 2px; }
 .button[disabled], .button[aria-disabled="true"] { cursor: progress; }
 
 /* ---------- Wordmark ---------- */
-.wordmark { color: var(--espresso); }
-.wordmark__svg { width: 100%; height: auto; overflow: visible; }
-.wordmark__text {
-  font-family: var(--font-wordmark);
-  font-weight: 300;
-  font-size: 200px;
-  fill: currentColor;
-}
-.wordmark__ink { fill: currentColor; }
-.wordmark__pen { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
-.wordmark__logo { width: 100%; height: auto; }
-[data-logo="image"] .wordmark__svg { visibility: hidden; }
+.wordmark { display: block; color: var(--espresso); }
+.wordmark__logo { display: block; width: 100%; height: auto; }
 
-/* Small text wordmark used in headers and the footer */
-.wordmark-small {
-  font-family: var(--font-wordmark);
-  font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.wordmark-small img { height: 2.25rem; width: auto; }
+/* Small wordmark in headers and the footer */
+.wordmark-small { display: inline-block; line-height: 0; text-decoration: none; }
+.wordmark-small img { display: block; height: 2.9rem; width: auto; }
+.site-footer .wordmark-small img { height: 4.25rem; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -187,7 +170,7 @@ a:hover { text-decoration-thickness: 2px; }
   letter-spacing: 0.42em;
   margin-right: -0.42em; /* keeps tracked caps optically centred */
 }
-.hero__title { margin-block: clamp(1.75rem, 4svh, 3rem) clamp(1.25rem, 3svh, 2.25rem); width: min(88vw, 54rem); }
+.hero__title { margin-block: clamp(1.5rem, 3.5svh, 2.75rem) clamp(1.25rem, 3svh, 2.25rem); width: min(84vw, 50rem); }
 .hero__date {
   font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.3rem);
   letter-spacing: 0.32em;
@@ -228,10 +211,7 @@ a:hover { text-decoration-thickness: 2px; }
    (boot.js adds .motion-ok); everyone else gets the finished composition. */
 .motion-ok .hero__veil img { animation: sh-veil 3.2s cubic-bezier(0.45, 0.05, 0.25, 1) 0.05s both; }
 .motion-ok .hero__descriptor { animation: sh-rise 1.3s var(--ease-silk) 0.35s both; }
-.motion-ok .hero__title .wordmark__svg,
-.motion-ok .hero__title .wordmark__logo { animation: sh-focus 1.7s var(--ease-silk) 0.55s both; }
-.motion-ok .hero__title .wordmark__ink { animation: sh-ink 2.4s ease 1s both; }
-.motion-ok .hero__title .wordmark__pen { animation: sh-pen 2.4s var(--ease-silk) 1s both; }
+.motion-ok .hero__title .wordmark__logo { animation: sh-focus 1.8s var(--ease-silk) 0.55s both; }
 .motion-ok .hero__date { animation: sh-rise 1.1s var(--ease-silk) 1.5s both; }
 .motion-ok .site-header--overlay { animation: sh-fade 1s ease 1.8s both; }
 
@@ -249,18 +229,6 @@ a:hover { text-decoration-thickness: 2px; }
   to { opacity: 1; transform: none; }
 }
 @keyframes sh-fade { from { opacity: 0; } to { opacity: 1; } }
-/* the pen draws the flourish as a hairline, then the ink settles into the swelled stroke */
-@keyframes sh-pen {
-  0% { opacity: 1; stroke-dashoffset: 1; }
-  62% { opacity: 1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dashoffset: 0; }
-}
-@keyframes sh-ink {
-  0%, 48% { opacity: 0; }
-  100% { opacity: 1; }
-}
-.wordmark__pen { stroke-dasharray: 1; stroke-dashoffset: 0; }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -364,7 +332,6 @@ a:hover { text-decoration-thickness: 2px; }
 .site-footer a { color: var(--ivory); }
 .site-footer :focus-visible { outline-color: var(--ivory); }
 .site-footer__inner { display: grid; gap: 1.75rem; justify-items: center; text-align: center; }
-.site-footer .wordmark-small { color: var(--ivory); font-size: 2.25rem; }
 .site-footer__descriptor {
   font-family: var(--font-display); font-weight: 500;
   font-size: 0.75rem; letter-spacing: 0.36em; margin-right: -0.36em;

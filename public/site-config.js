@@ -15,14 +15,13 @@ window.SILKEN_HOUR_CONFIG = {
     text: "January 1, 2027",
   },
 
-  /* Your logo file. Leave src empty ("") to keep the typeset wordmark.
-     To use a clean logo file: upload it to public/assets/brand/
-     (SVG is best, or a transparent PNG/WebP at least 1600px wide)
-     and put its path here, e.g.  src: "/assets/brand/silken-hour-logo.svg"
-     Use a dark (espresso) version of the logo — it sits on the ivory background. */
+  /* Your wordmark. These two files were traced from your launch graphic:
+     an espresso version for the ivory pages and an ivory version for the dark footer.
+     To use an original logo file instead (sharper), upload it to public/assets/brand/
+     (SVG is best, or a transparent PNG/WebP at least 1600px wide) and change the paths. */
   logo: {
-    src: "",
-    alt: "silken hour",
+    src: "/assets/brand/silken-hour-wordmark.svg",
+    srcOnDark: "/assets/brand/silken-hour-wordmark-ivory.svg",
   },
 
   /* The translucent veil in the opening screen.
