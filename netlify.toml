@@ -1,0 +1,18 @@
+# Netlify settings for the Silken Hour site.
+# Netlify reads this file automatically — there's no build step.
+
+[build]
+  publish = "public"              # the website files
+  functions = "netlify/functions" # the inquiry form backend (/api/inquire)
+
+[functions]
+  node_bundler = "esbuild"
+
+# Sensible security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
